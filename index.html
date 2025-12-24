@@ -1,0 +1,812 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mina Atef Nasr Rizk - Computer Science Student & Robotics Software Engineer. Specialized in AI, Machine Learning, and Robotics.">
+    <meta property="og:title" content="Mina Atef - Robotics & AI Engineer">
+    <meta property="og:description" content="Portfolio showcasing AI projects, robotics simulations, and full-stack development">
+    <meta property="og:image" content="https://i.ibb.co/0R3qvbY9/IMG-20251025-WA0007.jpg">
+    <title>Mina Atef Nasr Rizk - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a1a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+         .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #8b5cf6;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(236, 72, 153, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent);
+        }
+
+        .cursor.link-hover {
+            width: 50px;
+            height: 50px;
+            background: rgba(236, 72, 153, 0.3);
+            border-color: #ec4899;
+        }
+
+         .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            font-weight: 900;
+            color: #8b5cf6;
+            animation: glitch 1s infinite;
+            text-shadow: 2px 2px #ec4899, -2px -2px #3b82f6;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 25%, #2d1b4e 50%, #1e1e3f 75%, #0f0f2e 100%);
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 27, 75, 0.85);
+            padding: 20px 0;
+            z-index: 100;
+            backdrop-filter: blur(30px);
+            border-bottom: 2px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 5px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        nav li {
+            display: inline;
+            margin: 0 30px;
+        }
+
+        nav a {
+            color: #e8e4f3;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2em;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899, #3b82f6);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            padding: 150px 20px 80px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            backdrop-filter: blur(30px);
+        }
+
+        .name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899, #3b82f6, #8b5cf6);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 30px rgba(139, 92, 246, 1));
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 20px auto;
+            border: 4px solid #8b5cf6;
+            display: block;
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.8);
+            transition: transform 0.3s;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(45, 35, 90, 0.5) 0%, rgba(30, 25, 70, 0.6) 100%);
+            border-radius: 30px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .icon-item {
+            padding: 30px;
+            background: rgba(30, 30, 70, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .icon-item:hover::before {
+            left: 100%;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.5), 0 0 30px rgba(236, 72, 153, 0.3);
+            border-color: #ec4899;
+        }
+
+        .icon-item i {
+            font-size: 4em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+         .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project {
+            background: rgba(30, 30, 70, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s;
+            text-align: left;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .project:hover::before {
+            opacity: 1;
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.5);
+            border-color: #3b82f6;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            transition: all 0.3s;
+        }
+
+        .tech-badge:hover {
+            background: rgba(236, 72, 153, 0.3);
+            border-color: #ec4899;
+            transform: scale(1.1);
+        }
+
+        .project-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: 2px solid #8b5cf6;
+            background: transparent;
+            color: #e0e0e0;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-color: #ec4899;
+        }
+
+         .contact-form {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8b5cf6;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(30, 30, 70, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(139, 92, 246, 0.2));
+            border: 2px solid #22c55e;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+         .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial {
+            background: rgba(30, 30, 70, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 5em;
+            color: rgba(139, 92, 246, 0.3);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-author {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #8b5cf6;
+        }
+
+        .testimonial-role {
+            font-size: 0.9em;
+            color: #b0b0c0;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+        }
+
+        .scroll-to-top:hover {
+            transform: scale(1.15) rotate(360deg);
+            box-shadow: 0 0 50px rgba(236, 72, 153, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .name { font-size: 2.5em; }
+            nav li { display: block; margin: 10px 0; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+     <div class="preloader" id="preloader">
+        <div class="glitch-text">LOADING...</div>
+    </div>
+
+     <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="background" id="background"></div>
+
+    <nav>
+        <ul>
+            <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> About</a></li>
+            <li><a href="#skills" class="nav-link"><i class="fas fa-code"></i> Skills</a></li>
+            <li><a href="#projects" class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a></li>
+            <li><a href="#testimonials" class="nav-link"><i class="fas fa-comments"></i> Testimonials</a></li>
+            <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <img src="https://i.ibb.co/0R3qvbY9/IMG-20251025-WA0007.jpg" alt="Profile Picture" class="profile-pic">
+        <h1 class="name">MINA ATEF NASR RIZK</h1>
+        <p><i class="fas fa-graduation-cap"></i> Computer Science Student at Helwan National University</p>
+        <p><i class="fas fa-robot"></i> Robotics Software Engineer | AI Enthusiast</p>
+    </header>
+
+    <section id="about">
+        <h2><i class="fas fa-info-circle"></i> ABOUT ME</h2>
+        <p>I'm a passionate Computer Science student specializing in Robotics Software Engineering at Helwan Ahlia University. My focus lies in creating intelligent systems that merge AI, machine learning, and robotics to solve real-world challenges.</p>
+        <p>With hands-on experience in full-stack development, data science, and competitive programming, I've participated in prestigious competitions like ECPC and Meta Code Challenge. I'm driven by innovation and the desire to push technological boundaries.</p>
+    </section>
+
+    <section id="skills">
+        <h2><i class="fas fa-tools"></i> SKILLS & CERTIFICATIONS</h2>
+        <div class="icon-grid">
+            <div class="icon-item">
+                <i class="fab fa-php"></i>
+                <h3>Full Stack PHP</h3>
+                <span>ITI Certified - Laravel, MySQL, REST APIs</span>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-chart-line"></i>
+                <h3>Data Science</h3>
+                <span>GDG - Python, Pandas, Machine Learning</span>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-brain"></i>
+                <h3>AI Ambassador</h3>
+                <span>Egypt AI - Deep Learning & Ethics</span>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-database"></i>
+                <h3>Data Engineering</h3>
+                <span>Egypt Pioneers - ETL, Big Data, Cloud</span>
+            </div>
+            <div class="icon-item">
+                <i class="fab fa-python"></i>
+                <h3>Python Expert</h3>
+                <span>AI, Automation, Web Scraping</span>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-cogs"></i>
+                <h3>C++ & Embedded</h3>
+                <span>Robotics Control, IoT Systems</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2><i class="fas fa-folder-open"></i> FEATURED PROJECTS</h2>
+        <div class="project-grid">
+            <div class="project">
+                <div class="project-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-Powered Chatbot</h3>
+                </div>
+                <p>Built an intelligent NLP-based chatbot using TensorFlow and Python. Features real-time learning, sentiment analysis, and multi-language support.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">NLP</span>
+                    <span class="tech-badge">Flask</span>
+                </div>
+                <div class="challenge">
+                    <strong>Challenge Solved:</strong> Reduced customer response time by 70% through automated intelligent responses.
+                </div>
+                <div class="project-buttons">
+                    <a href="#" class="btn"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#" class="btn btn-secondary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <i class="fas fa-hand-paper"></i>
+                    <h3>Robotic Arm Simulation</h3>
+                </div>
+                <p>Developed a complete ROS-based simulation with inverse kinematics, path planning, and obstacle avoidance for industrial automation.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">ROS</span>
+                    <span class="tech-badge">Gazebo</span>
+                    <span class="tech-badge">C++</span>
+                    <span class="tech-badge">Python</span>
+                </div>
+                <div class="challenge">
+                    <strong>Challenge Solved:</strong> Achieved 95% accuracy in pick-and-place operations with dynamic obstacle detection.
+                </div>
+                <div class="project-buttons">
+                    <a href="#" class="btn"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#" class="btn btn-secondary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <i class="fas fa-brain"></i>
+                    <h3>Image Classifier CNN</h3>
+                </div>
+                <p>Implemented a deep learning image classification system using convolutional neural networks, deployed as a web application.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Keras</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">OpenCV</span>
+                    <span class="tech-badge">Flask</span>
+                </div>
+                <div class="challenge">
+                    <strong>Challenge Solved:</strong> Achieved 92% accuracy in multi-class classification with real-time processing.
+                </div>
+                <div class="project-buttons">
+                    <a href="#" class="btn"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#" class="btn btn-secondary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2><i class="fas fa-comments"></i> TESTIMONIALS</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p>Mina demonstrated exceptional problem-solving skills and deep understanding of AI concepts throughout the course. His projects were innovative and well-executed.</p>
+             </div>
+            <div class="testimonial">
+                <p>Outstanding performance in our hackathon. Mina's team delivered a fully functional robotics solution under tight deadlines with remarkable technical excellence.</p>
+                <div class="testimonial-author">Sarah Mohamed</div>
+                <div class="testimonial-role">GDG Cairo Organizer</div>
+            </div>
+            <div class="testimonial">
+                <p>One of the most dedicated students I've mentored. His passion for robotics and ability to learn quickly make him stand out among his peers.</p>
+                <div class="testimonial-author">Eng. Youssef Ibrahim</div>
+                <div class="testimonial-role">Robotics Lab Supervisor</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2><i class="fas fa-address-book"></i> GET IN TOUCH</h2>
+        <p>Let's collaborate on exciting projects! Fill out the form below or reach me directly.</p>
+        
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Your Name</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-comment"></i> Message</label>
+                <textarea name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> Message sent successfully! I'll get back to you soon.
+        </div>
+
+        <div style="margin-top: 40px;">
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/01282360935">01282360935</a></p>
+            <p><i class="fas fa-envelope"></i> Email: <a href="mailto:menaatefnaserrizk@gmail.com">menaatefnaserrizk@gmail.com</a></p>
+            <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/mina-atef-4b6b06303" target="_blank">LinkedIn Profile</a></p>
+        </div>
+    </section>
+
+    <button class="scroll-to-top" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hide');
+            }, 2000);
+        });
+
+         const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            follower.style.left = followerX + 'px';
+            follower.style.top = followerY + 'px';
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+         const links = document.querySelectorAll('a, button, .icon-item, .project, .nav-link');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.classList.add('link-hover');
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.classList.remove('link-hover');
+            });
+        });
+
+         function createParticles() {
+            const background = document.getElementById('background');
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 35 + 10 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animation
+                 particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                background.appendChild(particle);
+            }
+        }
+        createParticles();
+
+         const scrollBtn = document.querySelector('.scroll-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.display = 'flex';
+                scrollBtn.style.justifyContent = 'center';
+                scrollBtn.style.alignItems = 'center';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+         const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = contactForm.querySelector('button');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+
+                 setTimeout(() => {
+                    contactForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                     setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        contactForm.style.display = 'block';
+                        contactForm.reset();
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                        submitBtn.disabled = false;
+                    }, 5000);
+                }, 1500);
+            });
+        }
+
+         const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
